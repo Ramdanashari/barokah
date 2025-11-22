@@ -1,0 +1,244 @@
+/* Dashboard.css */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.dashboard-container h1 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 15px;
+}
+
+/* Form Styles */
+.dashboard-form {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+.dashboard-form input,
+.dashboard-form select,
+.dashboard-form textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard-form input:focus,
+.dashboard-form select:focus,
+.dashboard-form textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.dashboard-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.dashboard-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+.dashboard-form button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+  grid-column: span 1;
+}
+
+.dashboard-form button:hover {
+  background-color: #2980b9;
+}
+
+/* Status Messages */
+.dash-status {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.dash-status.error {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+/* Table Styles */
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-table th {
+  background-color: #3498db;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.dashboard-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.dashboard-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.dashboard-table tr:hover {
+  background-color: #f1f8ff;
+}
+
+.dashboard-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Image Thumbnail */
+.dash-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+/* Button Styles */
+.dashboard-table button {
+  padding: 8px 12px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.dashboard-table button:first-of-type {
+  background-color: #f39c12;
+  color: white;
+}
+
+.dashboard-table button:first-of-type:hover {
+  background-color: #e67e22;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-container {
+    padding: 15px;
+  }
+  
+  .dashboard-form {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-form {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .dashboard-table button {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
+
+/* Animation for status messages */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dash-status {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Custom checkbox styling */
+.dashboard-form input[type="checkbox"] {
+  width: auto;
+  margin-right: 5px;
+  transform: scale(1.2);
+}
+
+/* Badge for status */
+.dashboard-table td:nth-child(8) {
+  font-weight: 500;
+}
+
+.dashboard-table tr td:nth-child(8):contains("Aktif") {
+  color: #27ae60;
+}
+
+.dashboard-table tr td:nth-child(8):contains("Nonaktif") {
+  color: #e74c3c;
+}
+
+/* Empty state styling */
+.dashboard-table td[colspan] {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  padding: 30px;
+}
